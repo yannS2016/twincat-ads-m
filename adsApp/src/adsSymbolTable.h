@@ -56,12 +56,12 @@
  * target may be a TC2 runtime; use 0xF00F for TC3-only deployments.
  */
 struct AdsSymbolUploadInfo2 {
-    uint32_t symbolCount;   /**< total number of symbols in the PLC        */
-    uint32_t uploadLength;  /**< byte-size of the full SYM_UPLOAD blob     */
-    uint32_t dataTypeCount;
-    uint32_t dataTypeLength;
-    uint32_t extraCount;
-    uint32_t extraLength;
+  uint32_t symbolCount;  /**< total number of symbols in the PLC        */
+  uint32_t uploadLength; /**< byte-size of the full SYM_UPLOAD blob     */
+  uint32_t dataTypeCount;
+  uint32_t dataTypeLength;
+  uint32_t extraCount;
+  uint32_t extraLength;
 };
 
 /**
@@ -73,18 +73,18 @@ struct AdsSymbolUploadInfo2 {
  */
 #pragma pack(push, 1)
 struct AdsSymbolEntryWire {
-    uint32_t entryLength;
-    uint32_t iGroup;
-    uint32_t iOffs;
-    uint32_t size;
-    uint32_t dataType;
-    uint32_t flags;
-    uint16_t nameLength;
-    uint16_t typeLength;
-    uint16_t commentLength;
-    /* char name   [nameLength+1]  follows immediately */
-    /* char type   [typeLength+1]  follows             */
-    /* char comment[commentLength+1] follows           */
+  uint32_t entryLength;
+  uint32_t iGroup;
+  uint32_t iOffs;
+  uint32_t size;
+  uint32_t dataType;
+  uint32_t flags;
+  uint16_t nameLength;
+  uint16_t typeLength;
+  uint16_t commentLength;
+  /* char name   [nameLength+1]  follows immediately */
+  /* char type   [typeLength+1]  follows             */
+  /* char comment[commentLength+1] follows           */
 };
 #pragma pack(pop)
 
@@ -103,11 +103,11 @@ struct AdsSymbolEntryWire {
  * iOffset (no 's') – that difference only matters in the ADS fallback path.
  */
 struct AdsSymbolInfo {
-    uint32_t iGroup;    /**< abs ADS index group  → paramInfo->plcAbsAdrGroup  */
-    uint32_t iOffs;     /**< abs ADS index offset → paramInfo->plcAbsAdrOffset */
-    uint32_t size;      /**< symbol byte-size     → paramInfo->plcSize         */
-    uint32_t dataType;  /**< ADST_* type code     → paramInfo->plcDataType     */
-    uint32_t flags;     /**< ADSSYMBOLFLAG_* bits                               */
+  uint32_t iGroup;   /**< abs ADS index group  → paramInfo->plcAbsAdrGroup  */
+  uint32_t iOffs;    /**< abs ADS index offset → paramInfo->plcAbsAdrOffset */
+  uint32_t size;     /**< symbol byte-size     → paramInfo->plcSize         */
+  uint32_t dataType; /**< ADST_* type code     → paramInfo->plcDataType     */
+  uint32_t flags;    /**< ADSSYMBOLFLAG_* bits                               */
 };
 
 /**
@@ -125,7 +125,6 @@ using SymbolMap = std::unordered_map<std::string, AdsSymbolInfo>;
  */
 using SymbolCache = std::unordered_map<uint16_t, SymbolMap>;
 
-
 /* ─────────────────────────────────────────────────────────────────────────
  * Add to adsSymbolTable.h
  * ───────────────────────────────────────────────────────────────────────── */
@@ -136,18 +135,17 @@ using SymbolCache = std::unordered_map<uint16_t, SymbolMap>;
  * handle filled by resolveSymbolHandles() via SUMUP.
  */
 struct AdsSymbolDictEntry {
-    std::string symbol;       // PLC path as-is  e.g. "GVL_Logger.bTrickleTripped"
-    std::string symbolLower;  // lowercase key for case-insensitive lookup
-    std::string datatype;     // "BOOL", "LREAL", "DINT" etc.
-    std::string pvName;       // EPICS PV name
-    uint32_t    size     = 0; // byte size
-    uint32_t    adst     = 0; // ADST_* type code
-    uint32_t    handle   = 0; // ADS variable handle — filled by SUMUP
-    bool        resolved = false; // true after handle obtained
+  std::string symbol;      // PLC path as-is  e.g. "GVL_Logger.bTrickleTripped"
+  std::string symbolLower; // lowercase key for case-insensitive lookup
+  std::string datatype;    // "BOOL", "LREAL", "DINT" etc.
+  std::string pvName;      // EPICS PV name
+  uint32_t size = 0;       // byte size
+  uint32_t adst = 0;       // ADST_* type code
+  uint32_t handle = 0;     // ADS variable handle — filled by SUMUP
+  bool resolved = false;   // true after handle obtained
 };
 
 /** key = lowercase symbol path */
 using SymbolDict = std::unordered_map<std::string, AdsSymbolDictEntry>;
-
 
 #endif /* ADS_SYMBOL_TABLE_H */
