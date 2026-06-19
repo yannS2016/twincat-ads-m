@@ -923,13 +923,11 @@ adsAsynPortDriver::adsAsynPortDriver(const char *portName,
       bulk[i].cnt = 0;            // Entry is currently unused!!
   bulkTScnt = 0;
   if (defaultSampleTimeMS_ < 1000) {
-      printf("Default Sample Time of %d ms is too small, defaulting to 1Hz.\n",
-             defaultSampleTimeMS_);
       bulk_delay_us = 1000000;        // 1 Hz
   } else {
-      printf("Default bulk read time: %d ms\n", defaultSampleTimeMS_);
       bulk_delay_us = defaultSampleTimeMS_ * 1000;
   }
+  printf("bulk read time: %d ms\n", bulk_delay_us / 1000);
   bulkdatasize = 4 * 1024 * 1024; // This is excessive!
   bulkdata = (uint8_t *) malloc(bulkdatasize);
   bulkOK = 0;
@@ -981,14 +979,15 @@ adsAsynPortDriver::adsAsynPortDriver(const char *portName,
       uint16_t adsState = 0;
       if (adsReadState(amsClientPort,amsport,&adsState,true,&error) != asynSuccess) {
       asynPrint(pasynUserSelf, ASYN_TRACE_ERROR, 
-            "%s:%s: adsReadStateLock failed for port %s.\n", 
-            driverName, functionName, portName);
+            "%s:%s: adsReadStateLock failed for port '%s' error=0x%lx\n",
+            driverName, functionName, portName, error);
       disconnect(pasynUserSelf);
+      epicsThreadSleep(5.0);
       continue;
       }
       if (adsState == ADSSTATE_RUN) {
         asynPrint(pasynUserSelf, ASYN_TRACE_ERROR, 
-            "%s:%s: connection established for port %s.\n", 
+            "%s:%s: connection established for port '%s'\n",
             driverName, functionName, portName);
             
           /* symbol info + handle resolution deferred to first drvUserCreate()
